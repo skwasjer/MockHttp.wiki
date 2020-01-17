@@ -1,5 +1,23 @@
 MockHttp provides a fluent API to make setting up request expectations and verifications easy.
 
+## Example
+
+Create the handler and then start configuring a request:
+
+```csharp
+var mockHttp = new MockHttpHandler();
+mockHttp
+    .When(matching => matching.
+        // Start chaining request expectations
+        .Method(...)
+        .RequestUri(...)
+        // etc...
+    )
+    ...
+```
+
+## Fluent API methods
+
 | Method | Description |
 | -- | -- |
 | <pre>.Method("POST")<br/>.Method(HttpMethod.Put)</pre> | Matches the request method. | 
