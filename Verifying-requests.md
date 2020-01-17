@@ -21,7 +21,7 @@ When the expectation is not met a `HttpMockException` is thrown when calling `Ve
 
 ### Verifying without verifiable expected requests
 
-You also have the option, similar to Moq, to verify without having configured a verifiable expected request. For example, to verify a specific URL has been request using `GET` twice:
+You also have the option, similar to Moq, to verify without having configured a verifiable expected request. For example, to verify a specific URL has been requested using `GET` twice:
 
 ```csharp
 await mockHttp.VerifyAsync(matching => 
