@@ -8,5 +8,5 @@
   * [Callback on requests](./Callback-on-requests)
   * [Default response](./Default-response)
 * MockHttpServer
-  * [Configuration](./Server-configuration)
+  * [Stubbing](./Stubbing-an-API)
 * [More info](./More-info)
