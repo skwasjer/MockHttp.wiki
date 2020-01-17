@@ -38,6 +38,7 @@ request.Method = "GET";
 HttpWebResponse response = (HttpWebResponse)await request.GetResponseAsync();
 response.StatusCode.Should().Be(HttpStatusCode.OK);
 response.ContentType.Should().Be("application/json; charset=utf-8");
+// Omitted assertion of response content for simplified example.
 mockHttp.Verify();
 
 // Clean up
