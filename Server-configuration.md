@@ -29,7 +29,6 @@ MockHttpServer server = new MockHttpServer(mockHttp, "http://127.0.0.1:0");
 await server.StartAsync();
 
 // Configure the subject under test to use the same host and port, and now simply let it issue its requests.
-// The server will respond as a real server would.
 
 // Act
 var request = WebRequest.Create($"{server.HostUrl}/controller/action");
@@ -45,3 +44,5 @@ mockHttp.Verify();
 await server.StopAsync();
 server.Dispose();
 ```
+
+As you can see by the example it is not much dissimilar from just using `MockHttpHandler` alone. One framework for all your HTTP mocking/stubbing needs!
