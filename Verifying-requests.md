@@ -24,5 +24,10 @@ When the expectation is not met a `HttpMockException` is thrown when calling `Ve
 You also have the option, similar to Moq, to verify without having configured a verifiable expected request. For example, to verify a specific url has been called twice:
 
 ```csharp
-await mockHttp.VerifyAsync(matching => matching.RequestUri("http://localhost/controller/*"), IsSent.Exactly(2));
+await mockHttp.VerifyAsync(matching => 
+    matching
+        .Method("GET")
+        .RequestUri("http://localhost/controller/*"),
+    IsSent.Exactly(2)
+);
 ```
