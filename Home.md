@@ -8,7 +8,7 @@ Install MockHttp via the Nuget package manager or `dotnet` cli.
 dotnet add package skwas.MockHttp
 ```
 
-For JSON or `MediaTypeFormatter` integration
+For JSON or `MediaTypeFormatter` integration:
 
 ```powershell
 dotnet add package skwas.MockHttp.Json
