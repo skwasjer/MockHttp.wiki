@@ -4,3 +4,4 @@
 * [Verifying requests](./Verifying-requests)
 * [Callback on requests](./Callback-on-requests)
 * [Default response](./Default-response)
+* [More info](./More-info)
