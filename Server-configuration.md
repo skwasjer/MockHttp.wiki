@@ -32,10 +32,14 @@ await server.StartAsync();
 // The server will respond as a real server would.
 
 // Act
-...
+var request = WebRequest.Create($"{server.HostUrl}/controller/action");
+request.Method = "GET";
 
 // Assert
-...
+HttpWebResponse response = (HttpWebResponse)await request.GetResponseAsync();
+response.StatusCode.Should().Be(HttpStatusCode.OK);
+response.ContentType.Should().Be("application/json; charset=utf-8");
+mockHttp.Verify();
 
 // Clean up
 await server.StopAsync();
