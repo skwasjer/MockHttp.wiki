@@ -28,7 +28,9 @@ mockHttp
 MockHttpServer server = new MockHttpServer(mockHttp, "http://127.0.0.1:0");
 await server.StartAsync();
 
-// Configure the subject under test to use the same host and port, and now simply let it issue its requests.
+// Configure the subject under test to use the same host and port, and now 
+// simply let it issue its requests. For sake of example, we're
+// using WebRequest here.
 
 // Act
 var request = WebRequest.Create($"{server.HostUrl}/controller/action");
