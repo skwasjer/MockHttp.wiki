@@ -1,4 +1,10 @@
-In scenarios where it is impossible to mock the `HttpClient` (f.ex. when it cannot be injected, or those parts of a specific client library/implementation is private, or another implementation is used like `WebRequest`) use `MockHttpServer` in combination with `MockHttpHandler`.
+In scenarios where it is impossible to mock the `HttpClient` use `MockHttpServer` in combination with `MockHttpHandler`.
+
+Examples of such scenarios:
+- `HttpClient` cannot be injected
+- parts of a specific client library/implementation are private/abstracted away
+- the client implementation uses other API's like `WebRequest`
+etc.
 
 Simply set up the requests as you would otherwise, but now provide the handler to the `MockHttpServer` and start the server. The server will bind to the specified host address and serve responses as a real server would.
 
