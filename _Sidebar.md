@@ -1,3 +1,5 @@
+[![MockHttp](https://raw.githubusercontent.com/skwasjer/MockHttp/master/assets/PackageIcon64.png "MockHttp")](https://github.com/skwasjer/MockHttp)
+
 * [Home](./Home)
 * [Matching a request](./Matching-a-request)
 * [Configuring a response](./Configuring-a-response)
