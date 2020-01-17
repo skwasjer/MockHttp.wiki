@@ -1,5 +1,3 @@
-# MockHttp
-
 Mock HTTP responses for `HttpClient` and verify request expectations, with an experience inspired by Moq.
 
 ## Installation
