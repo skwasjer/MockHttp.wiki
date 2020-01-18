@@ -6,7 +6,7 @@ Example scenarios where you may need `MockHttpServer`:
 - the client implementation uses other API's like `WebRequest`
 etc.
 
-Simply set up the requests as you would otherwise, but now provide the handler to the `MockHttpServer` and start the server. The server will bind to the specified host address and serve responses as a real server would.
+Simply set up the requests as you would otherwise, but now provide the handler to the `MockHttpServer` and start the server. The server will bind to the specified host address and will respond to the configured requests.
 
 ## Example
 
