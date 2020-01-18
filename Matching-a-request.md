@@ -16,6 +16,8 @@ mockHttp
     ...
 ```
 
+Configure multiple requests on the same handler as needed.
+
 ## Fluent API methods
 
 | Method | Description |
