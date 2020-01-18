@@ -47,4 +47,4 @@ await server.StopAsync();
 server.Dispose();
 ```
 
-As you can see by the example it is not much dissimilar from just using `MockHttpHandler` alone.
+The example illustrates it is not much dissimilar from just using `MockHttpHandler` alone.
