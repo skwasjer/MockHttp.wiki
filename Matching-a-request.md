@@ -7,7 +7,7 @@ Create the handler and then start configuring a request:
 ```csharp
 var mockHttp = new MockHttpHandler();
 mockHttp
-    .When(matching => matching.
+    .When(matching => matching
         // Start chaining request expectations
         .Method(...)
         .RequestUri(...)
