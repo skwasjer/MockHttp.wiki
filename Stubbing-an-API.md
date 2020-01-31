@@ -3,7 +3,7 @@ There are plenty scenarios where it is not possible to just mock `HttpClient`. I
 Example scenarios where you may need `MockHttpServer`:
 - `HttpClient` cannot be injected
 - parts of a specific client library/implementation are private/abstracted away
-- the client implementation uses other API's like `WebRequest`
+- the client implementation uses other API's like `WebRequest`, `RestClient` or others
 etc.
 
 Simply set up the requests as you would otherwise, but now provide the handler to the `MockHttpServer` and start the server. The server will bind to the specified host address and will respond to the configured requests.
