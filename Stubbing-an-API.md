@@ -18,7 +18,7 @@ MockHttpHandler mockHttp = new MockHttpHandler();
 mockHttp
     .When(matching => matching
         .Method("GET")
-        .RequestUri("http://localhost/controller/*")
+        .RequestUri("controller/*")
     )
     .RespondJson(HttpStatusCode.OK, new { id = 123, firstName = "John", lastName = "Doe" })
     .Verifiable();
