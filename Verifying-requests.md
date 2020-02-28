@@ -17,7 +17,7 @@ When the expectation is not met a `HttpMockException` is thrown when calling `Ve
 | `VerifyAll()` | Verifies all expected requests regardless of whether they have been flagged as verifiable. |
 | `VerifyNoOtherRequests()` | Verifies that there were no requests sent other than those already verified. |
 
-> When a response sequence is configured, the setup will only match if at least that amount of requests have been sent.
+> When a response sequence is configured and verified at least the same amount of requests must have been sent and matched by the expectation.
 
 ### Verifying without verifiable expected requests
 
