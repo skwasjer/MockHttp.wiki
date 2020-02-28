@@ -40,10 +40,13 @@ mockHttp
     .RespondJson(HttpStatusCode.OK, new { id = 123, firstName = "John", lastName = "Doe" })
     .Verifiable();
 
-var client = new HttpClient(mockHttp)
+var client = new HttpClient(mockHttp);
 
+// Act
 var response = await client.GetAsync("http://localhost/controller/action?test=1");
 
-// Verify expectations.
+// Assert
 mockHttp.Verify();
+response.StatusCode.Should().Be(HttpStatusCode.OK);
+// ... etc ...
 ```
