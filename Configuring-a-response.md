@@ -68,3 +68,7 @@ mockHttp
 ```
 
 > The last configured response will be repeated if more requests are executed.
+
+Example use cases:
+- test resilience by tripping a circuit breaker/retry logic
+- scroll/paginating API's
