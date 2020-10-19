@@ -55,8 +55,8 @@ Multiple responses can be configured to form a sequence. This is useful when a r
 
 
 Use cases are for example:
-- test resilience by tripping a circuit breaker/retry logic
-- scroll/paginating API's
+- test resilience by tripping a circuit breaker/retry logic and only succeed after nth request.
+- scroll/paginating API's which return a subset of a larger list of data
 
 The `Respond`, `RespondUsing`, `RespondJson`, `Throws`, `TimesOut`, `TimesOutAfter` response configuration extensions can be chained to form a sequence.
 
