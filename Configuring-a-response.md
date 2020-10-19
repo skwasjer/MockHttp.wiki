@@ -53,6 +53,11 @@ An added benefit is it helps to keep the unit tests themselves clean.
 
 Multiple responses can be configured to form a sequence. This is useful when a request is expected to happen multiple times, but with different responses.
 
+
+Use cases are for example:
+- test resilience by tripping a circuit breaker/retry logic
+- scroll/paginating API's
+
 The `Respond`, `RespondUsing`, `RespondJson`, `Throws`, `TimesOut`, `TimesOutAfter` response configuration extensions can be chained to form a sequence.
 
 ```csharp
@@ -68,7 +73,3 @@ mockHttp
 ```
 
 > The last configured response will be repeated if more requests are executed.
-
-Example use cases:
-- test resilience by tripping a circuit breaker/retry logic
-- scroll/paginating API's
