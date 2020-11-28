@@ -1,10 +1,10 @@
 There are plenty scenarios where it is not possible to just mock `HttpClient`. In such cases you can use `MockHttpServer` in combination with `MockHttpHandler` in order to create an API stub. Essentially, we want to host a server that listens to real incoming HTTP requests and fakes the responses that we configure using the `MockHttpHandler`.
 
 Example scenarios where you may need `MockHttpServer`:
-- `HttpClient` cannot be injected
-- parts of a specific client library/implementation are private/abstracted away
-- the client implementation uses other API's like `WebRequest`, `RestClient` or others
-- etc.
+- `HttpClient` cannot be injected.
+- parts of a specific client library/implementation are private/abstracted away.
+- the client implementation uses other API's like `WebRequest`, `RestClient` or others.
+- integration tests that need to 'touch' multiple parts of a client implementation which is consuming some API.
 
 Simply set up the requests as you would otherwise, but now provide the handler to the `MockHttpServer` and start the server. The server will bind to the specified host address and will respond to the configured requests.
 
