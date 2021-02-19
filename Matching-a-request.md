@@ -48,3 +48,5 @@ mockHttp
     .When(matching => matching.Not.Header("Authorization"))
     .Respond(HttpStatusCode.Unauthorized);
 ```
+
+> Note: this is new in v2.4.x
