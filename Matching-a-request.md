@@ -45,7 +45,7 @@ Sometimes you have to just assert that something is NOT in the request. In such 
 var mockHttp = new MockHttpHandler();
 mockHttp
     // Match all requests without Authorization header
-    .When(matching => matching.Not.Header("Authorization"))
+    .When(m => m.Not.Header("Authorization"))
     .Respond(HttpStatusCode.Unauthorized);
 ```
 
