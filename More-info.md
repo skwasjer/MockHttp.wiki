@@ -2,6 +2,7 @@
 
 - .NET 6.0/5.0
 - .NET Standard 2.1/2.0
+- .NET Framework 4.8
 
 ### Build requirements
 
