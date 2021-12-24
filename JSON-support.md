@@ -10,3 +10,5 @@ mockHttp.UseNewtonsoftJson();
 ```
 
 To change the serializer to Newtonsoft for a specific request or response only, pass in the `JsonSerializerSettings` when setting up the request or response.
+
+> The default serializer has changed since v3.x from Newtonsoft to `System.Text.Json`.
