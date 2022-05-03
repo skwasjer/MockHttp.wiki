@@ -64,7 +64,7 @@ The `Respond`, `RespondUsing`, `RespondJson`, `Throws`, `TimesOut`, `TimesOutAft
 mockHttp
     .When(...)
     .Respond(HttpStatusCode.BadGateway)
-    .TimesOutAfter(500)
+    .TimesOutAfter(500) // 500 milliseconds
     .Respond(HttpStatusCode.Ok)
     .Throws<HttpRequestException>()
     .Respond(HttpStatusCode.Ok)
