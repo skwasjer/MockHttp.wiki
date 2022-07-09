@@ -3,19 +3,23 @@ There are several overloads to configure a response. Here are just a few:
 ```csharp
 mockHttp
     .When(...)
-    .Respond(HttpStatusCode.OK, "text data", "text/plain");
+    .Respond(with => with
+        .StatusCode(200)
+        .Body("text data")
+        .ContentType("text/plain", Encoding.UTF8)
+    );
 
 mockHttp
     .When(...)
-    .Respond(request => new HttpResponseMessage(HttpStatusCode.BadRequest));
+    .Respond((context, cancellationToken) => new HttpResponseMessage(HttpStatusCode.BadRequest));
 
 mockHttp
     .When(...)
-    .Respond(async request => await ...);
-
-mockHttp
-    .When(...)    
-    .RespondJson(new Person { FullName = "John Doe" })  // Requires 'skwas.MockHttp.Json' package
+    .Respond(with => with
+        .StatusCode(200)
+        .JsonBody(new Person { FullName = "John Doe" })  // Requires 'skwas.MockHttp.Json' package
+        .ContentType("text/plain", Encoding.UTF8)
+    )
 ```
 
 ## Throwing an exception
@@ -58,18 +62,18 @@ Use cases are for example:
 - test resilience by tripping a circuit breaker/retry logic and only succeed after nth request.
 - scroll/paginating API's which return a subset of a larger list of data
 
-The `Respond`, `RespondUsing`, `RespondJson`, `Throws`, `TimesOut`, `TimesOutAfter` response configuration extensions can be chained to form a sequence.
+The `Respond`, `RespondUsing`, `Throws` response configuration extensions can be chained to form a sequence.
 
 ```csharp
 mockHttp
     .When(...)
-    .Respond(HttpStatusCode.BadGateway)
-    .TimesOutAfter(500) // TaskCancelledException after 500 milliseconds
-    .Respond(HttpStatusCode.Ok)
+    .Respond(with => with.StatusCode(HttpStatusCode.BadGateway))
+    .Respond(with => with.ClientTimeout(TimeSpan.FromMilliseconds(500)) // TaskCancelledException after 500 milliseconds
+    .Respond(with => with.StatusCode(HttpStatusCode.Ok))
     .Throws<HttpRequestException>()
-    .Respond(HttpStatusCode.Ok)
+    .Respond(with => with.StatusCode(HttpStatusCode.Ok))
     .RespondUsing(new MyResponseStrategy())
-    .Respond(HttpStatusCode.Ok)
+    .Respond(with => with.StatusCode(HttpStatusCode.Ok))
 ```
 
 > The last configured response will be repeated if more requests are executed.
