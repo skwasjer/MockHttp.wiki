@@ -26,10 +26,10 @@ Configure multiple requests on the same handler as needed.
 | <pre>.RequestUri("http://localhost/exact/match?query=string")<br/>.RequestUri("*/match\*")</pre> | Matches an url. Accepts wildcard `*`. | 
 | <pre>.QueryString("key", "value")<br/>.QueryString("?key=value1&other=value&key=value2")<br/>.QueryString(new Dictionary<string, string><br/>{<br/>    { "key", "value" }<br/>}<br/>.QueryString(new NameValueCollection<br/>{<br/>    { "key", "value" }<br/>}</pre> | Matches a query string by one or more key/value pairs. Note: the overload that accepts a full query string must be URI data escaped. |
 | <pre>.WithoutQueryString()</pre> | Matches a request without query string. |
-| <pre>.Content("text content")<br/>.Content("text content", Encoding.UTF8)<br/>.Content(stream)<br/>.Content(byteArray)</pre> | Matches the request content body. |
-| <pre>.JsonContent(new { name = "John" })<br/>.JsonContent(<br/>  new { name = "John" },<br/>  new JsonSerializerSettings()<br/>)<br/></pre> | Matches the request content body as JSON.<br/>*Requires 'skwas.MockHttp.Json' package* |
-| <pre>.WithoutContent()</pre> | Matches a request without content. |
-| <pre>.PartialContent("text content")<br/>.PartialContent("text content", Encoding.UTF8)<br/>.PartialContent(byteArray)</pre> | Matches the content body partially. |
+| <pre>.Body("text content")<br/>.Body("text content", Encoding.UTF8)<br/>.Body(stream)<br/>.Body(byteArray)</pre> | Matches the request content body. |
+| <pre>.JsonBody(new { name = "John" })<br/>.JsonBody(<br/>  new { name = "John" },<br/>  new JsonSerializerSettings()<br/>)<br/></pre> | Matches the request content body as JSON.<br/>*Requires 'skwas.MockHttp.Json' package* |
+| <pre>.WithoutBody()</pre> | Matches a request without content. |
+| <pre>.PartialBody("text content")<br/>.PartialBody("text content", Encoding.UTF8)<br/>.PartialBody(byteArray)</pre> | Matches the content body partially. |
 | <pre>.ContentType("application/json; charset=utf-8")<br/>.ContentType("text/plain", Encoding.ASCII)</pre> | Matches the request content type. | 
 | <pre>.Header("Authorization", "Bearer 123")<br/>.Header("Content-Length", 123)<br/>.Header("Last-Modified", DateTime.UtcNow)<br/>.Header("Authorization")<br/>.Headers("Accept: text/html")<br/>.Headers(new Dictionary<string, string><br/>{<br/>    { "Authorization", "Bearer 123" }<br/>})</pre> | Matches request headers by one or more key/value pairs. | 
 | <pre>.FormData("key", "value")<br/>.FormData("key=value1&other=value&key=value2")<br/>.FormData(new Dictionary<string, string><br/>{<br/>    { "key", "value" }<br/>}<br/>.FormData(new NameValueCollection<br/>{<br/>    { "key", "value" }<br/>}<br/></pre> | Matches form url encoded or multipart encoded form data by one or more key/value pairs. Note: the overload that accepts a string must be URI data escaped. |
