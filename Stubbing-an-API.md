@@ -20,7 +20,7 @@ mockHttp
         .Method("GET")
         .RequestUri("controller/*")
     )
-    .RespondJson(HttpStatusCode.OK, new { id = 123, firstName = "John", lastName = "Doe" })
+    .Respond(with => with.JsonBody(new { id = 123, firstName = "John", lastName = "Doe" }))
     .Verifiable();
 
 // Create server.
