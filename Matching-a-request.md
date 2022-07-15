@@ -27,7 +27,7 @@ Configure multiple requests on the same handler as needed.
 | <pre>.QueryString("key", "value")<br/>.QueryString("?key=value1&other=value&key=value2")<br/>.QueryString(new Dictionary<string, string><br/>{<br/>    { "key", "value" }<br/>}<br/>.QueryString(new NameValueCollection<br/>{<br/>    { "key", "value" }<br/>}</pre> | Matches a query string by one or more key/value pairs. Note: the overload that accepts a full query string must be URI data escaped. |
 | <pre>.WithoutQueryString()</pre> | Matches a request without query string. |
 | <pre>.Body("text content")<br/>.Body("text content", Encoding.UTF8)<br/>.Body(stream)<br/>.Body(byteArray)</pre> | Matches the request content body. |
-| <pre>.JsonBody(new { name = "John" })<br/>.JsonBody(<br/>  new { name = "John" },<br/>  new JsonSerializerSettings()<br/>)<br/></pre> | Matches the request content body as JSON.<br/>*Requires 'skwas.MockHttp.Json' package* |
+| <pre>.JsonBody(new { name = "John" }) // Defaults to STJ.<br/>.JsonBody(<br/>  new { name = "John" },<br/>  new JsonSerializerOptions() // STJ<br/>)<br/>.JsonBody(<br/>  new { name = "John" },<br/>  new JsonSerializerSettings() // Newtonsoft<br/>)<br/></pre> | Matches the request content body as JSON.<br/>*Requires 'skwas.MockHttp.Json' package* |
 | <pre>.WithoutBody()</pre> | Matches a request without content. |
 | <pre>.PartialBody("text content")<br/>.PartialBody("text content", Encoding.UTF8)<br/>.PartialBody(byteArray)</pre> | Matches the content body partially. |
 | <pre>.ContentType("application/json; charset=utf-8")<br/>.ContentType("text/plain", Encoding.ASCII)</pre> | Matches the request content type. | 
