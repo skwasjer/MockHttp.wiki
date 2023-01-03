@@ -7,6 +7,6 @@
 ### Build requirements
 
 - Visual Studio 2022
-- .NET 6.0/5.0
-- .NET Core 3.1/2.1
+- .NET 7.0/6.0
+- .NET Core 3.1
 - .NET Framework 4.8/4.7.2/4.6.2
