@@ -12,7 +12,7 @@ Simply set up the requests as you would otherwise, but now provide the handler t
 
 ```csharp
 // Create the handler.
-MockHttpHandler mockHttp = new MockHttpHandler();
+using MockHttpHandler mockHttp = new MockHttpHandler();
 
 // Configure setup(s).
 mockHttp
@@ -25,7 +25,7 @@ mockHttp
 
 // Create server.
 // Specify port 0 to bind to a free port, or otherwise provide an unused/free port.
-MockHttpServer server = new MockHttpServer(mockHttp, "http://127.0.0.1:0");
+using MockHttpServer server = new MockHttpServer(mockHttp, "http://127.0.0.1:0");
 await server.StartAsync();
 
 // Configure the subject under test to use the same host and port.
@@ -46,7 +46,6 @@ mockHttp.Verify();
 
 // Clean up
 await server.StopAsync();
-server.Dispose();
 ```
 
 The example illustrates it is not much dissimilar from just using `MockHttpHandler` alone.
