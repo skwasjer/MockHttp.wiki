@@ -70,7 +70,7 @@ using Stream stream = ...; // A big stream
 
 mock.When(...)
     .Respond(with => with
-        .Body(() => new RateLimitedStream(stream, 512000)) // Rate limited to 512 kbps
+        .Body(() => new RateLimitedStream(stream, 512_000)) // Rate limited to 512 kbps
     );
 ```
 
