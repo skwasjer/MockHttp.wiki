@@ -36,6 +36,8 @@ mockHttp
 
 To simulate network latency, there are a few options. 
 
+### Latency extension
+
 The simplest method is to just introduce an artificial delay using the `Latency()` extension. When the request is sent and handled by the mock handler, it will then wait using a `Task.Delay()` for the specified amount of time, before returning the configured response.
 
 ```csharp
@@ -56,6 +58,10 @@ mockHttp
         .Latency(Around(TimeSpan.FromMilliseconds(100)))
     );
 ```
+
+For convenience, I included several helpful functions which adds some variance to the latency (`OneG`, `TwoG`, `ThreeG`, `FourG` and `FiveG`), but you can also specify the delay with `TimeSpan`s using `Around()` and `Between()`.
+
+### Rate limiting the response data
 
 Alternatively, we can also simulate slow network transfer rates. This does however require that you provide a stream and wrap it in a `RateLimitedStream`. The `RateLimitedStream` will limit the amount of bytes that can be read by the specified bit rate.
 
