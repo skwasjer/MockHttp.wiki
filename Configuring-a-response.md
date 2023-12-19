@@ -59,11 +59,11 @@ mockHttp
     );
 ```
 
-For convenience, I included several helpful functions which adds some variance to the latency (`OneG`, `TwoG`, `ThreeG`, `FourG` and `FiveG`), but you can also specify the delay with `TimeSpan`s using `Around()` and `Between()`.
+For convenience, I included several helpful functions which adds some variance to the latency with the [`NetworkLatency`](https://github.com/skwasjer/MockHttp/blob/main/src/MockHttp/NetworkLatency.cs) helper type (`OneG`, `TwoG`, `ThreeG`, `FourG` and `FiveG`), but you can also specify the delay with `TimeSpan`s using `Around()` and `Between()`.
 
 ### Rate limiting the response data
 
-Alternatively, we can also simulate slow network transfer rates. This does however require that you provide a stream and wrap it in a `RateLimitedStream`. The `RateLimitedStream` will limit the amount of bytes that can be read by the specified bit rate.
+Alternatively, we can also simulate slow network transfer rates. This does however require that you provide a stream and wrap it in a [`RateLimitedStream`](https://github.com/skwasjer/MockHttp/blob/main/src/MockHttp/IO/RateLimitedStream.cs). The `RateLimitedStream` will limit the amount of bytes that can be read by the specified bit rate.
 
 ```csharp
 using Stream stream = ...; // A big stream
