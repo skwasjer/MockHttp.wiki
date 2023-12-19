@@ -18,7 +18,6 @@ mockHttp
     .Respond(with => with
         .StatusCode(200)
         .JsonBody(new Person { FullName = "John Doe" })  // Requires 'skwas.MockHttp.Json' package
-        .ContentType("text/plain", Encoding.UTF8)
     )
 ```
 
