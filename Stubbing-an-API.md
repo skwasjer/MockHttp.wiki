@@ -6,7 +6,7 @@ Example scenarios where you may need `MockHttpServer`:
 - the client implementation uses other API's like `WebRequest`, `RestClient` or others.
 - integration tests that need to 'touch' multiple parts of a client implementation which is consuming some API (for example a client with multiple delegating handlers, serialization, tracing).
 
-Simply set up the requests as you would otherwise, but now provide the handler to the `MockHttpServer` and start the server. The server will bind to the specified host address and will respond to the configured requests.
+Simply set up the requests as you would otherwise, but now provide the handler to the `MockHttpServer` and start the server. The server will bind to the specified host address and will respond to the configured requests. Next, provide the mock server its host URL as a base URL to your implementation, such that the mock server can handle the requests instead of the actual endpoint.
 
 ## Example
 
