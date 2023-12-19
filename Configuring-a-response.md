@@ -32,6 +32,42 @@ mockHttp
     .Throws<InvalidOperationException>();
 ```
 
+## Simulating latency
+
+To simulate network latency, there are a few options. 
+
+The simplest method is to just introduce an artificial delay using the `Latency()` extension. When the request is sent and handled by the mock handler, it will then wait using a `Task.Delay()` for the specified amount of time, before returning the configured response.
+
+```csharp
+using static MockHttp.NetworkLatency;
+
+mockHttp
+    .When(...)
+    .Respond(with => with
+        .StatusCode(200)
+        .Latency(ThreeG)
+    );
+
+// Or some of the other overloads, like:
+mockHttp
+    .When(...)
+    .Respond(with => with
+        .StatusCode(200)
+        .Latency(Around(TimeSpan.FromMilliseconds(100)))
+    );
+```
+
+Alternatively, we can also simulate slow network transfer rates. This does however require that you provide a stream and wrap it in a `RateLimitedStream`. The `RateLimitedStream` will limit the amount of bytes that can be read by the specified bit rate.
+
+```csharp
+using Stream stream = ...; // A big stream
+
+mock.When(...)
+    .Respond(with => with
+        .Body(() => new RateLimitedStream(stream, 512000)) // Rate limited to 512 kbps
+    );
+```
+
 ## Configuring response with custom strategy
 
 For more complex response configurations and/or reusability implement `IResponseStrategy`.
