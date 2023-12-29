@@ -31,13 +31,11 @@ mockHttp
     .Throws<InvalidOperationException>();
 ```
 
-## Simulating latency
-
-To simulate network latency, there are a few options. 
+## Simulating real world requests/responses
 
 ### Latency extension
 
-The simplest method is to just introduce an artificial delay using the `Latency()` extension. When the request is sent and handled by the mock handler, it will then wait using a `Task.Delay()` for the specified amount of time, before returning the configured response.
+Latency is defined as the time it takes for a request to arrive at the server. We can simulate this by introducing an artificial delay using the `Latency()` extension. When the request is sent and handled by the mock handler, it will wait using a `Task.Delay()` for the specified amount of time before returning the configured response.
 
 ```csharp
 using static MockHttp.NetworkLatency;
@@ -58,11 +56,11 @@ mockHttp
     );
 ```
 
-For convenience, MockHttp includes several helpful functions which adds some variance to the latency with the [`NetworkLatency`](https://github.com/skwasjer/MockHttp/blob/main/src/MockHttp/NetworkLatency.cs) helper type (`OneG`, `TwoG`, `ThreeG`, `FourG` and `FiveG`), but you can of course also specify the delay yourself with `TimeSpan`s using `Around()` and `Between()`.
+For convenience, MockHttp includes several helpful functions which adds some variance to the latency with the [`NetworkLatency`](https://github.com/skwasjer/MockHttp/blob/main/src/MockHttp/NetworkLatency.cs) helper type (`TwoG`, `ThreeG`, `FourG` and `FiveG`), but you can of course also specify the delay yourself with `TimeSpan`s using `Around()` and `Between()`.
 
 ### Rate limiting the response data
 
-Alternatively, we can also simulate slow network transfer rates. A stream wrapper [`RateLimitedStream`](https://github.com/skwasjer/MockHttp/blob/main/src/MockHttp/IO/RateLimitedStream.cs) will limit the amount of bytes that can be read by a specified bit rate.
+As mentioned above, the `Latency()` extension only simulates the time it takes for a request to arrive at the server (MockHttp in this case). The response data returned by MockHttp is then returned nearly instantaneously since it is running in-proc with the test fixture and quite likely is being served from memory or from a fast hard drive (depending on your MockHttp response setup). If we want to simulate more realistic network transfer rates, we can therefor also use the stream wrapper [`RateLimitedStream`](https://github.com/skwasjer/MockHttp/blob/main/src/MockHttp/IO/RateLimitedStream.cs), which will limit the amount of bytes that can be read from the response stream by the client, by a specified bit rate.
 
 You can use the stream directly to wrap another stream:
 
