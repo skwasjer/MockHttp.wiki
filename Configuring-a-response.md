@@ -62,7 +62,9 @@ For convenience, I included several helpful functions which adds some variance t
 
 ### Rate limiting the response data
 
-Alternatively, we can also simulate slow network transfer rates. This does however require that you provide a stream and wrap it in a [`RateLimitedStream`](https://github.com/skwasjer/MockHttp/blob/main/src/MockHttp/IO/RateLimitedStream.cs). The `RateLimitedStream` will limit the amount of bytes that can be read by the specified bit rate.
+Alternatively, we can also simulate slow network transfer rates. A stream wrapper [`RateLimitedStream`](https://github.com/skwasjer/MockHttp/blob/main/src/MockHttp/IO/RateLimitedStream.cs) will limit the amount of bytes that can be read by a specified bit rate.
+
+You can use the stream directly:
 
 ```csharp
 using Stream stream = ...; // A big stream
@@ -70,6 +72,19 @@ using Stream stream = ...; // A big stream
 mock.When(...)
     .Respond(with => with
         .Body(() => new RateLimitedStream(stream, 512_000)) // Rate limited to 512 kbps
+    );
+```
+
+Or via the helper extensions:
+
+```csharp
+
+byte[] data = ...;
+
+mock.When(...)
+    .Respond(with => with
+        .Body(data)
+        .TransferRate(512_000) // Rate limited to 512 kbps
     );
 ```
 
