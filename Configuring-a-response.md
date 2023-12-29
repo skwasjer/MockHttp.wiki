@@ -64,7 +64,7 @@ For convenience, I included several helpful functions which adds some variance t
 
 Alternatively, we can also simulate slow network transfer rates. A stream wrapper [`RateLimitedStream`](https://github.com/skwasjer/MockHttp/blob/main/src/MockHttp/IO/RateLimitedStream.cs) will limit the amount of bytes that can be read by a specified bit rate.
 
-You can use the stream directly:
+You can use the stream directly to wrap another stream:
 
 ```csharp
 using Stream stream = ...; // A big stream
@@ -75,7 +75,7 @@ mock.When(...)
     );
 ```
 
-Or via the helper extensions:
+Or use the helper extension which works with any type of content returned:
 
 ```csharp
 
