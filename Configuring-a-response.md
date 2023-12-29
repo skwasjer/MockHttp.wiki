@@ -60,7 +60,7 @@ For convenience, MockHttp includes several helpful functions which adds some var
 
 ### Rate limiting the response data
 
-As mentioned above, the `Latency()` extension only simulates the time it takes for a request to arrive at the server (MockHttp in this case). The response data returned by MockHttp is then returned nearly instantaneously since it is running in-proc with the test fixture and quite likely is being served from memory or from a fast hard drive (depending on your MockHttp response setup). If we want to simulate more realistic network transfer rates, we can therefor also use the stream wrapper [`RateLimitedStream`](https://github.com/skwasjer/MockHttp/blob/main/src/MockHttp/IO/RateLimitedStream.cs), which will limit the amount of bytes that can be read from the response stream by the client, by a specified bit rate.
+As mentioned above, the `Latency()` extension only simulates the time it takes for a request to arrive at the server (MockHttp in this case). The response data returned by MockHttp is then returned nearly instantaneously since it is running in-proc with the test fixture and quite likely is being served from memory or from a fast hard drive (depending on your MockHttp response setup). If we want to simulate more realistic network transfer rates we can use the stream wrapper [`RateLimitedStream`](https://github.com/skwasjer/MockHttp/blob/main/src/MockHttp/IO/RateLimitedStream.cs), which will limit the amount of bytes that can be read from the response stream by the client, by a specified bit rate.
 
 We can use the stream directly to wrap another stream:
 
