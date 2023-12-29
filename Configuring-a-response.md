@@ -129,7 +129,7 @@ mockHttp
     .Throws<HttpRequestException>()
     .Respond(with => with.StatusCode(HttpStatusCode.Ok))
     .RespondUsing(new MyResponseStrategy())
-    .Respond(with => with.StatusCode(HttpStatusCode.Ok))
+    .Respond(with => with.StatusCode(HttpStatusCode.Accepted))
 ```
 
-> The last configured response will be repeated if more requests are executed.
+> The last configured response will be repeated if more requests are executed. As per the above example, the 7th request and any subsequent request would all receive a status code `Accepted`.
