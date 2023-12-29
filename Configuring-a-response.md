@@ -120,7 +120,7 @@ Use cases are for example:
 - test resilience by tripping a circuit breaker/retry logic and only succeed after nth request.
 - scroll/paginating API's which return a subset of a larger list of data
 
-The `Respond`, `RespondUsing`, `Throws` response configuration extensions can be chained to form a sequence.
+The `Respond`, `RespondUsing`, `Throws` response configuration extensions can all be chained to form a sequence.
 
 ```csharp
 mockHttp
