@@ -46,7 +46,7 @@ var mockHttp = new MockHttpHandler();
 mockHttp
     // Match all requests without Authorization header
     .When(m => m.Not.Header("Authorization"))
-    .Respond(HttpStatusCode.Unauthorized);
+    .Respond(with => with.StatusCode(HttpStatusCode.Unauthorized));
 ```
 
 > Note: this is new in v2.4.x
