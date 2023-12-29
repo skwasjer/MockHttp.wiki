@@ -88,6 +88,8 @@ mock.When(...)
     );
 ```
 
+> Tip: and of course, you can combine latency and transfer rate together!
+
 ## Configuring response with custom strategy
 
 For more complex response configurations and/or reusability implement `IResponseStrategy`.
