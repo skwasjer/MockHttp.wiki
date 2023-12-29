@@ -58,7 +58,7 @@ mockHttp
     );
 ```
 
-For convenience, I included several helpful functions which adds some variance to the latency with the [`NetworkLatency`](https://github.com/skwasjer/MockHttp/blob/main/src/MockHttp/NetworkLatency.cs) helper type (`OneG`, `TwoG`, `ThreeG`, `FourG` and `FiveG`), but you can also specify the delay with `TimeSpan`s using `Around()` and `Between()`.
+For convenience, MockHttp includes several helpful functions which adds some variance to the latency with the [`NetworkLatency`](https://github.com/skwasjer/MockHttp/blob/main/src/MockHttp/NetworkLatency.cs) helper type (`OneG`, `TwoG`, `ThreeG`, `FourG` and `FiveG`), but you can of course also specify the delay yourself with `TimeSpan`s using `Around()` and `Between()`.
 
 ### Rate limiting the response data
 
