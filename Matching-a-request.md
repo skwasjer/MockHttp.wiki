@@ -22,8 +22,8 @@ Configure multiple requests on the same handler as needed.
 
 | Method | Description |
 | -- | -- |
-| <pre>.Method("POST")<br/>.Method(HttpMethod.Put)</pre> | Matches the request method. | 
-| <pre>.RequestUri("http://localhost/exact/match?query=string")<br/>.RequestUri("*/match\*")</pre> | Matches an url. Accepts wildcard `*`. | 
+| <pre lang="csharp">matching.Method("POST")</pre><pre lang="csharp">matching.Method(HttpMethod.Post)</pre> | Matches the HTTP method. | 
+| <pre lang="csharp">matching.RequestUri("http://localhost/exact/match?query=string")</pre><pre lang="csharp">matching.RequestUri("*/match\*")</pre> | Matches an url. Accepts wildcard `*`. | 
 | <pre>.QueryString("key", "value")<br/>.QueryString("?key=value1&other=value&key=value2")<br/>.QueryString(new Dictionary<string, string><br/>{<br/>    { "key", "value" }<br/>}<br/>.QueryString(new NameValueCollection<br/>{<br/>    { "key", "value" }<br/>}</pre> | Matches a query string by one or more key/value pairs. Note: the overload that accepts a full query string must be URI data escaped. |
 | <pre>.WithoutQueryString()</pre> | Matches a request without query string. |
 | <pre>.Body("text content")<br/>.Body("text content", Encoding.UTF8)<br/>.Body(stream)<br/>.Body(byteArray)</pre> | Matches the request content body. |
