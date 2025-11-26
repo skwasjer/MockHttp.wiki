@@ -1,4 +1,4 @@
-Similar to Moq, each setup can be configured as `Verifiable()`, turning it into an expectation that can be verified later on using `Verify()`.
+Each setup can be configured as `Verifiable()`, turning it into an expectation that can be verified later on using `Verify()`.
 
 ```csharp
 mockHttp
