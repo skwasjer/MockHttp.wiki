@@ -16,9 +16,9 @@ dotnet add package skwas.MockHttp.Json
 
 ---
 
-[![Build status](https://ci.appveyor.com/api/projects/status/n3t7ny3j7cryt92t/branch/master?svg=true)](https://ci.appveyor.com/project/skwasjer/mockhttp)
-[![Tests](https://img.shields.io/appveyor/tests/skwasjer/mockhttp/master.svg)](https://ci.appveyor.com/project/skwasjer/mockhttp/build/tests)
-[![codecov](https://codecov.io/gh/skwasjer/MockHttp/branch/master/graph/badge.svg)](https://codecov.io/gh/skwasjer/MockHttp)
+[![Main workflow](https://github.com/skwasjer/MockHttp/actions/workflows/main.yml/badge.svg)](https://github.com/skwasjer/MockHttp/actions/workflows/main.yml)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=skwasjer_MockHttp&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=skwasjer_MockHttp)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=skwasjer_MockHttp&metric=coverage)](https://sonarcloud.io/component_measures?id=skwasjer_MockHttp&metric=coverage)
 
 | | | |
 |---|---|---|
